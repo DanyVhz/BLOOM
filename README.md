@@ -1,66 +1,48 @@
-# BLOOM · Estudio floral
+# BLOOM
 
-**Daniel Navarro** · Proyecto personal de diseño y desarrollo web interactivo
+**An interactive floral studio. Pick a bouquet by what you want to say, or build one stem by stem.**
 
-[**Visitar BLOOM ↗**](https://danyvhz.github.io/BLOOM/) &nbsp; · &nbsp; [**Diseñar mi ramo ↗**](https://danyvhz.github.io/BLOOM/#atelier)
+[**Open BLOOM**](https://danyvhz.github.io/BLOOM/) · [**Go straight to the atelier**](https://danyvhz.github.io/BLOOM/#atelier) · [Leer en español](README.es.md)
 
-![Portada de BLOOM con calas burdeos, flores marfil y lazo de satén](docs/portada.jpg)
+[![BLOOM landing page with burgundy calla lilies, ivory flowers and a satin bow](docs/portada.jpg)](https://danyvhz.github.io/BLOOM/)
 
-¿Cómo elegir un ramo si solo sabes lo que quieres decirle a alguien? BLOOM explora dos caminos. Puedes empezar por una ocasión y descubrir una composición del catálogo, o entrar al atelier y colocar las flores a mano. Ambos recorridos terminan con una tarjeta personalizada que puedes guardar.
+How do you choose flowers when all you know is what you want to tell someone? BLOOM offers two paths. Start from an occasion and find a bouquet in the collection, or enter the atelier and place the flowers by hand. Both end with a personal card you can save. The interface is in Spanish.
 
-[Recorrido](#recorrido) · [Ejecutar en local](#ejecutar-en-local) · [Pruebas](docs/PRUEBAS.md) · [Créditos](assets/creditos.txt)
+## What you can do
 
-## Recorrido
+- **Follow the ribbon.** A satin ribbon leads from the landing screen to a close look at each species. Scroll, use the controls or press the arrow keys.
+- **Browse the collection.** Twelve bouquets as a carousel or a full catalogue, sorted by occasion, each in two sizes.
+- **Start from a palette.** Five recipes show which stems work together. Choosing one loads the same species and quantities in the editor.
+- **Build your own.** Fifteen varieties, up to fifteen stems, three papers and three ribbons. Move any flower, undo a change or save the bouquet as a PNG.
+- **Send a card.** Your message is drawn in the browser next to the chosen bouquet and downloads as a 1080 × 1350 PNG.
 
-- **Anatomía del ramo.** La cinta marca el paso de la portada al detalle de cada especie. Se puede explorar con el desplazamiento, los controles de navegación o las flechas del teclado.
-- **Colección.** Doce ramos con vista de carrusel o catálogo completo, sugerencias por ocasión, fotografías ampliables y dos tamaños por composición.
-- **Cuaderno de color.** Cinco paletas para descubrir qué tallos combinan. Al elegir una, el editor carga las mismas especies y cantidades que aparecen en la receta.
-- **Atelier.** Quince variedades, entre uno y quince tallos, tres papeles y tres cintas. Se puede mover cada flor, deshacer un cambio o guardar el ramo en PNG.
-- **Mesa botánica.** Coloca, gira o cambia los tallos de una composición de seis flores antes de llevarla al editor.
-- **Flores en casa.** Tres escenas muestran cómo varía la composición según el espacio y el recipiente. Cada fotografía conduce a la ficha del ramo correspondiente.
-- **Regalo.** La dedicatoria acompaña al ramo elegido. La tarjeta se dibuja en el navegador y se descarga como PNG de 1080 × 1350 píxeles.
+![Colour palette with larkspur, sweet peas and eucalyptus](docs/paletas.jpg)
 
-![Paleta Bruma de abril con espuelas, guisantes y eucalipto](docs/paletas.jpg)
+![Atelier with the stem picker, live preview and quantity controls](docs/atelier.jpg)
 
-![Atelier de BLOOM con selector de tallos, vista previa y controles de cantidad](docs/atelier.jpg)
+## How it's built
 
-## Ejecutar en local
+HTML, CSS and JavaScript. No framework, no libraries and no build step.
 
-Abre la carpeta del proyecto en VS Code y sirve `index.html` con Live Server. Si ya tienes Python 3, también puedes ejecutar desde la raíz del proyecto el siguiente comando.
+| Area | Approach |
+| --- | --- |
+| Bouquet editor | Canvas 2D sorts the stems by position, reuses cut-outs with their shadow and draws paper and ribbon in layers |
+| Motion | The ribbon and flowers depend on scroll position, so going back rebuilds the composition |
+| Accessibility | Buttons for every gesture, keyboard control in the editor, visible focus, native dialogs and a reduced-motion setting |
+| Storage | The last bouquet, the basket and the motion setting stay in the browser |
+
+**Known gaps.** Tested in automated Chromium, with mobile emulation from 320 px. Physical phones, Safari, Firefox and low-end devices are still to be checked. The [test walkthrough](docs/PRUEBAS.md) is in Spanish.
+
+## Run it locally
 
 ```bash
-python -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000
 ```
 
-Abre [BLOOM en local](http://127.0.0.1:8000/). Para entrar directamente al [atelier](http://127.0.0.1:8000/#atelier), usa el enlace con `#atelier`. El servidor local permite al lienzo leer los píxeles de las imágenes y crear los PNG. Abrir el archivo fuente directamente con doble clic puede bloquear esta función en algunos navegadores.
+Open `http://localhost:8000`. A local server is needed so the canvas can read the images and create the PNG files.
 
-### Publicación
+## Scope and credits
 
-El sitio es estático. Conserva la estructura de carpetas y sirve `index.html` desde la raíz. No requiere compilación.
+BLOOM is a fictional studio in Madrid. The order is simulated, prices are illustrative and nothing is charged or shipped.
 
-## Decisiones de desarrollo
-
-| Área | Implementación |
-| --- | --- |
-| Composición | HTML, SVG y una hoja de estilos adaptable. Tipografías y fotografías locales. |
-| Movimiento | La posición de la cinta y las flores depende del desplazamiento. Al volver atrás, la composición se reconstruye. |
-| Atelier | Canvas 2D ordena los tallos según su posición, reutiliza recortes con sombra y dibuja papel y cinta por capas. |
-| Accesibilidad | Botones para las acciones gestuales, foco visible, diálogos nativos y un ajuste para reducir movimiento desde el índice. |
-| Persistencia | El navegador conserva el último ramo, la cesta y la preferencia de movimiento en almacenamiento local si está disponible. |
-
-## Mapa del código
-
-| Archivo | Responsabilidad |
-| --- | --- |
-| `index.html` y `bloom.css` | Contenido, composición, estados visuales y adaptación a pantalla. |
-| `motion.js`, `editorial.js` y `satin.js` | Preferencias, índice, entrada, transiciones y curva de la cinta. |
-| `scroll.js` | Anatomía, navegación, catálogo, cesta y pedido de prueba. |
-| `botanica.js` y `jardin.js` | Recortes botánicos, mesa de flores y apertura del regalo. |
-| `cuaderno.js` | Paletas, cantidades y láminas de cada mezcla. |
-| `atelier.js` y `card.js` | Editor del ramo, historial y exportación de imágenes. |
-
-## Alcance y créditos
-
-BLOOM representa un estudio ficticio en Madrid. El pedido es una simulación. Los precios y la disponibilidad son ilustrativos. No hay cobros, reservas ni envíos. El texto de la dedicatoria permanece en la página y se incluye en el PNG que el usuario descarga.
-
-Proyecto desarrollado con asistencia de IA. La dirección visual combina imágenes generadas a partir de referencias del proyecto y fotografías de Unsplash. Las fuentes Instrument Sans e Instrument Serif se incluyen con sus licencias [Sans](fonts/sans.txt) y [Serif](fonts/serif.txt). Consulta los [créditos de las imágenes](assets/creditos.txt).
+Designed and built by [Daniel Navarro](https://github.com/DanyVhz) with AI-assisted development. The artwork combines AI-generated images based on project references with Unsplash photographs, all listed in the [image credits](assets/creditos.txt). Instrument Sans and Instrument Serif are included with their licences ([Sans](fonts/sans.txt), [Serif](fonts/serif.txt)).

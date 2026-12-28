@@ -664,7 +664,7 @@ main .cta:hover{background:#721f38;box-shadow:0 5px 15px #62233819}
 #unwrap #write{min-height:48px}
 footer{padding:3vw 6vw}
 footer .signature{padding:4vw 0}
-footer small{font-size:13px}
+footer small{font-size:13px}footer small a{color:inherit;text-underline-offset:.2em}
 footer svg{display:block}
 #thread{pointer-events:none}
 @media(max-aspect-ratio:6/5){
